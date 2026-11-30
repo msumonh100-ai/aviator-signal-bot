@@ -1,1 +1,31 @@
 
+services:
+  - type: web
+    name: aviator-signal-bot
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+
+      - key: ADMIN_ID
+        value: "7199906031"
+
+      - key: MASTER_INVITE_CODE
+        value: "71223105507"
+
+      - key: WEBHOOK_SECRET
+        sync: false
+
+      - key: DATABASE_PATH
+        value: /var/data/bot.sqlite
+
+    disk:
+      name: aviator-database
+      mountPath: /var/data
+      sizeGB: 1
+
